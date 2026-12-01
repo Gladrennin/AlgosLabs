@@ -178,6 +178,11 @@ public partial class MainViewModel : ObservableObject
         var fibonacciViewModel = new FibonacciViewModel();
         AddSection(lab2, "Lab2.Individual", "Индивидуальное задание (Чикишев)",
             () => new FibonacciSectionView { DataContext = fibonacciViewModel });
+
+        var floodFillViewModel = new FloodFillViewModel();
+        AddSection(lab2, "Lab2.FloodFill", "Индивидуальное задание (Журкина)",
+            () => new FloodFillSectionView { DataContext = floodFillViewModel });
+
         Labs.Add(lab2);
 
         // Лаба 3.

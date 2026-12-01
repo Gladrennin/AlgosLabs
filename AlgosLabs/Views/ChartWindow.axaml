@@ -5,7 +5,7 @@
         Title="Сравнительный анализ алгоритмов"
         Width="900" Height="600">
 
-    <Grid>
-        <ScottPlot:AvaPlot x:Name="MyPlot" />
-    </Grid>
+	<Grid>
+		<ScottPlot:AvaPlot x:Name="MyPlot" />
+	</Grid>
 </Window>

@@ -31,7 +31,6 @@ public partial class ChartWindow : Window
         plotControl.Plot.Clear();
         plotControl.Plot.Legend.ManualItems.Clear();
 
-        // Цвет серии выбираем по индексу: эмпирика и теория должны совпадать.
         var palette = new Category10();
 
         for (var i = 0; i < data.SeriesList.Count; i++)
@@ -39,7 +38,6 @@ public partial class ChartWindow : Window
             var series = data.SeriesList[i];
             var seriesColor = palette.GetColor(i);
 
-            // Измеренные точки.
             var xs = series.Points.Select(p => (double)p.N).ToArray();
             var ys = series.Points.Select(p => p.AverageTimeMs).ToArray();
 
@@ -51,7 +49,6 @@ public partial class ChartWindow : Window
             empiricalScatter.MarkerSize = 6;
             empiricalScatter.Color = seriesColor;
 
-            // Теоретическая кривая — тем же цветом, но пунктиром.
             if (series.Approximation != null)
             {
                 var approx = series.Approximation;
