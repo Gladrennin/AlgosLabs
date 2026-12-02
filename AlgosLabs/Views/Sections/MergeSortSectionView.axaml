@@ -1,0 +1,124 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AlgosLabs.ViewModels"
+             x:Class="AlgosLabs.Views.Sections.MergeSortSectionView"
+             x:DataType="vm:MergeSortViewModel">
+
+    <ScrollViewer>
+        <StackPanel Spacing="24" Margin="24">
+
+            <!-- Заголовок и описание -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="{Binding AlgorithmName}" FontSize="28" FontWeight="Bold"/>
+                <TextBlock Text="{Binding AlgorithmDescription}" FontSize="14"
+                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <!-- Сортировка для N элементов -->
+            <Border BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Сортировка для N элементов" FontWeight="SemiBold" FontSize="16"/>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <TextBlock Text="N =" FontSize="14" VerticalAlignment="Center"/>
+                        <NumericUpDown Value="{Binding N}"
+                                       Minimum="4" Maximum="1000" Increment="8"
+                                       Width="130"/>
+                        <TextBlock Text="от 4 до 1000" FontSize="12"
+                                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Кнопка "Сортировка" под полем N -->
+                    <Button Command="{Binding SortCommand}"
+                            Content="Сортировка"
+                            IsEnabled="{Binding !IsComputing}"
+                            HorizontalAlignment="Left"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Визуализация -->
+            <Border BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Визуализация" FontWeight="SemiBold" FontSize="16"/>
+
+                    <TextBlock Text="{Binding StatusText}" FontSize="13"
+                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                               TextWrapping="Wrap"/>
+
+                    <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                            CornerRadius="4" Padding="8" MinHeight="300">
+                        <Canvas x:Name="VisualizationCanvas"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"/>
+                    </Border>
+
+                    <!-- Легенда -->
+                    <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <Border Width="16" Height="16" Background="#4A90D9" CornerRadius="2"/>
+                            <TextBlock Text="Обычный" FontSize="12" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <Border Width="16" Height="16" Background="#F39C12" CornerRadius="2"/>
+                            <TextBlock Text="В диапазоне" FontSize="12" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <Border Width="16" Height="16" Background="#E74C3C" CornerRadius="2"/>
+                            <TextBlock Text="Сравнение" FontSize="12" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <Border Width="16" Height="16" Background="#95A5A6" CornerRadius="2"/>
+                            <TextBlock Text="Готово" FontSize="12" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Кнопки управления: стрелки + Пауза/Продолжить между ними -->
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                        <Button Command="{Binding GoToStartCommand}" Content="|◄" Width="50"/>
+                        <Button Command="{Binding PreviousStepCommand}" Content="◄" Width="50"/>
+                        
+                        <!-- Пауза и Продолжить между стрелками -->
+                        <Button Command="{Binding PauseCommand}" Content="Пауза" Width="70"
+                                IsEnabled="{Binding IsAnimating}"/>
+                        <Button Command="{Binding ContinueCommand}" Content="Продолжить" Width="110"
+                                IsEnabled="{Binding IsPaused}"/>
+                        
+                        <Button Command="{Binding NextStepCommand}" Content="►" Width="50"/>
+                        <Button Command="{Binding GoToEndCommand}" Content="►|" Width="50"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Замер времени и построение графика -->
+            <Border BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="16">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Замер времени и построение графика" FontWeight="SemiBold" FontSize="16"/>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <TextBlock Text="Макс. N =" FontSize="14" VerticalAlignment="Center"/>
+                        <NumericUpDown Value="{Binding MaxN}"
+                                       Minimum="4" Maximum="1000" Increment="8"
+                                       Width="130"/>
+                        <TextBlock Text="от 4 до 1000" FontSize="12"
+                                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Button Command="{Binding RunBenchmarkCommand}"
+                            Content="Построить график"
+                            IsEnabled="{Binding !IsComputing}"/>
+
+                    <TextBlock Text="{Binding BenchmarkStatus}" FontSize="13"
+                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

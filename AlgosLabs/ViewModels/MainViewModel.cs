@@ -183,6 +183,10 @@ public partial class MainViewModel : ObservableObject
         AddSection(lab2, "Lab2.FloodFill", "Индивидуальное задание (Журкина)",
             () => new FloodFillSectionView { DataContext = floodFillViewModel });
 
+        var mergeSortViewModel = new MergeSortViewModel();
+        AddSection(lab2, "Lab2.MergeSort", "Индивидуальное задание (Бурлев)",
+            () => new MergeSortSectionView { DataContext = mergeSortViewModel });
+
         Labs.Add(lab2);
 
         // Лаба 3.
