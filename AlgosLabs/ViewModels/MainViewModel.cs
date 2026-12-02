@@ -9,7 +9,7 @@ using Algorithms.Infrastructure;
 using Algorithms.Interfaces;
 using Algorithms.Lab1.PowerOperations;
 using Algorithms.Lab2.Fractals;
-using Algorithms.Lab2.IndividualTasks;
+using Algorithms.Lab2.IndividualTasks.Parsing;
 using Algorithms.Services;
 using AlgosLabs.Services;
 using AlgosLabs.Views;
@@ -142,7 +142,7 @@ public partial class MainViewModel : ObservableObject
         foreach (var item in powerAlgos) PowerAlgorithmsSelection.Add(item);
 
         var generalAlgos = foundAlgorithms
-            .Where(a => a is not (IPowerAlgorithm or IIndividualAlgorithm or IFractalAlgorithm or NaiveFibonacci))
+            .Where(a => a is not (IPowerAlgorithm or IIndividualAlgorithm or IFractalAlgorithm or RecursiveDescentParser))
             .Select(a => new AlgorithmSelectionViewModel(a));
 
         foreach (var item in generalAlgos) AvailableAlgorithms.Add(item);
@@ -175,9 +175,9 @@ public partial class MainViewModel : ObservableObject
         AddSection(lab2, "Lab2.Hanoi", "Ханойские башни",
             () => new HanoiSectionView { DataContext = hanoiViewModel });
 
-        var fibonacciViewModel = new FibonacciViewModel();
+        var parserViewModel = new ParserViewModel();
         AddSection(lab2, "Lab2.Individual", "Индивидуальное задание (Чикишев)",
-            () => new FibonacciSectionView { DataContext = fibonacciViewModel });
+            () => new ParserSectionView { DataContext = parserViewModel });
 
         var floodFillViewModel = new FloodFillViewModel();
         AddSection(lab2, "Lab2.FloodFill", "Индивидуальное задание (Журкина)",

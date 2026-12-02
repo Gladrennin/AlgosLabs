@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:AlgosLabs.ViewModels"
+             xmlns:controls="using:AlgosLabs.Views.Sections"
              x:DataType="vm:FloodFillViewModel"
              x:Class="AlgosLabs.Views.Sections.FloodFillSectionView">
 
@@ -70,23 +71,8 @@
                                FontWeight="Bold"
                                Foreground="Green"/>
 
-					<TreeView ItemsSource="{Binding RecursionTreeRoot.Children}"
-                              MaxHeight="400">
-						<TreeView.ItemTemplate>
-							<TreeDataTemplate ItemsSource="{Binding Children}">
-								<StackPanel Orientation="Horizontal" Spacing="8">
-									<TextBlock Text="{Binding MethodName}" FontWeight="SemiBold"/>
-									<TextBlock Text="{Binding Parameters}"
-                                               Foreground="Gray"
-                                               FontSize="11"/>
-									<TextBlock Text="{Binding Result}"
-                                               Foreground="Blue"
-                                               FontSize="11"
-                                               IsVisible="{Binding IsCompleted}"/>
-								</StackPanel>
-							</TreeDataTemplate>
-						</TreeView.ItemTemplate>
-					</TreeView>
+					<controls:RecursionTreeView RootNode="{Binding RecursionTreeRoot}"
+                                                Height="400"/>
 				</StackPanel>
 			</Border>
 

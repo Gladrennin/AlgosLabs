@@ -1,0 +1,196 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AlgosLabs.ViewModels"
+             x:Class="AlgosLabs.Views.Sections.ParserSectionView"
+             x:DataType="vm:ParserViewModel">
+
+    <!-- Раздел «Индивидуальное задание (Чикишев)»: рекурсивный нисходящий парсер. -->
+    <Grid ColumnDefinitions="380, *" ColumnSpacing="12" Margin="0,12,0,0">
+
+        <ScrollViewer Grid.Column="0">
+            <StackPanel Spacing="12">
+
+                <Border Background="{DynamicResource SystemRegionBrush}" CornerRadius="8" Padding="12">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Разбор выражения" FontWeight="SemiBold" FontSize="14" />
+                        <TextBlock Text="Поддерживаются числа (2, 2.5 или 2,5), операции + - * /, скобки и унарный минус."
+                                   FontSize="12"
+                                   TextWrapping="Wrap"
+                                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+
+                        <TextBox Text="{Binding ExpressionText, Mode=TwoWay}"
+                                 AcceptsReturn="False"
+                                 TextWrapping="NoWrap"
+                                 MinHeight="40"
+                                 FontSize="14"
+                                 VerticalContentAlignment="Center"
+                                 PlaceholderText="Например: 2 + 3 * (4 - 1) / 2"
+                                 KeyDown="OnExpressionKeyDown" />
+
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Примеры:" FontSize="11"
+                                       Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+                            <WrapPanel>
+                                <Button Content="2 + 3 * (4 - 1) / 2"
+                                        Command="{Binding UseExampleCommand}"
+                                        CommandParameter="2 + 3 * (4 - 1) / 2"
+                                        FontSize="11" Padding="6,3" Margin="0,0,4,4" />
+                                <Button Content="-2 * (3 + 4)"
+                                        Command="{Binding UseExampleCommand}"
+                                        CommandParameter="-2 * (3 + 4)"
+                                        FontSize="11" Padding="6,3" Margin="0,0,4,4" />
+                                <Button Content="1,5 + 2,5"
+                                        Command="{Binding UseExampleCommand}"
+                                        CommandParameter="1,5 + 2,5"
+                                        FontSize="11" Padding="6,3" Margin="0,0,4,4" />
+                                <Button Content="2 + (ошибка)"
+                                        Command="{Binding UseExampleCommand}"
+                                        CommandParameter="2 +"
+                                        FontSize="11" Padding="6,3" Margin="0,0,4,4" />
+                            </WrapPanel>
+                        </StackPanel>
+
+                        <Grid ColumnDefinitions="*, Auto" ColumnSpacing="6">
+                            <Button Grid.Column="0"
+                                    Content="Разобрать"
+                                    Command="{Binding ParseExpressionCommand}"
+                                    Classes="accent"
+                                    IsEnabled="{Binding !IsBusy}"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    Padding="8" />
+                            <Button Grid.Column="1"
+                                    Content="Очистить"
+                                    Command="{Binding ClearExpressionCommand}"
+                                    IsEnabled="{Binding !IsBusy}"
+                                    HorizontalContentAlignment="Center"
+                                    Padding="8,6" />
+                        </Grid>
+
+                        <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                                CornerRadius="4" Padding="10">
+                            <TextBlock Text="{Binding StatusText}"
+                                       FontSize="12"
+                                       TextWrapping="Wrap" />
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="{DynamicResource SystemRegionBrush}" CornerRadius="8" Padding="12">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Замер времени" FontWeight="SemiBold" FontSize="14" />
+                        <TextBlock Text="Сравниваются плоская цепочка операций и глубокая вложенность скобок."
+                                   FontSize="12"
+                                   TextWrapping="Wrap"
+                                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+
+                        <StackPanel Spacing="4">
+                            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="6">
+                                <TextBlock Text="Макс. длина цепочки:" FontSize="12"
+                                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+                                <TextBlock Grid.Column="1" Text="{Binding FlatLengthRangeText}" FontSize="12"
+                                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+                            </Grid>
+                            <NumericUpDown Value="{Binding MaxFlatLength}"
+                                           Minimum="1"
+                                           Maximum="5000"
+                                           Increment="100"
+                                           HorizontalAlignment="Stretch" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="4">
+                            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="6">
+                                <TextBlock Text="Макс. глубина вложенности:" FontSize="12"
+                                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+                                <TextBlock Grid.Column="1" Text="{Binding NestingDepthRangeText}" FontSize="12"
+                                           Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+                            </Grid>
+                            <NumericUpDown Value="{Binding MaxNestingDepth}"
+                                           Minimum="1"
+                                           Maximum="500"
+                                           Increment="10"
+                                           HorizontalAlignment="Stretch" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Шаг N:" FontSize="12"
+                                       Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+                            <NumericUpDown Value="{Binding BenchmarkStep}"
+                                           Minimum="10"
+                                           Maximum="500"
+                                           Increment="10"
+                                           HorizontalAlignment="Stretch" />
+                        </StackPanel>
+
+                        <Button Content="Построить график"
+                                Command="{Binding RunParserBenchmarkCommand}"
+                                Classes="accent"
+                                IsEnabled="{Binding !IsBusy}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Padding="8" />
+
+                        <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" />
+
+                        <TextBlock Text="{Binding BenchmarkStatus}"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"
+                                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Column="1"
+                Background="{DynamicResource SystemRegionBrush}"
+                CornerRadius="8"
+                Padding="16">
+            <ScrollViewer>
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Результат разбора"
+                               FontWeight="SemiBold"
+                               FontSize="17" />
+                    <TextBlock Text="Введите выражение слева и нажмите «Разобрать» или Enter."
+                               FontSize="12"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="Исходное выражение" FontWeight="SemiBold" FontSize="13" />
+                            <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                                    CornerRadius="4" Padding="10" MinHeight="52">
+                                <TextBlock Text="{Binding ParsedExpression}"
+                                           FontSize="13"
+                                           TextWrapping="Wrap" />
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Spacing="4">
+                            <TextBlock Text="Значение" FontWeight="SemiBold" FontSize="13" />
+                            <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                                    CornerRadius="4" Padding="10" MinHeight="52">
+                                <TextBlock Text="{Binding EvaluationText}"
+                                           FontWeight="SemiBold"
+                                           FontSize="18"
+                                           TextWrapping="Wrap" />
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Дерево AST" FontWeight="SemiBold" FontSize="13" />
+                    <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                            CornerRadius="4" Padding="10">
+                        <TextBox Text="{Binding AstText}"
+                                 IsReadOnly="True"
+                                 AcceptsReturn="True"
+                                 TextWrapping="NoWrap"
+                                 FontFamily="Consolas"
+                                 MinHeight="240"
+                                 MaxHeight="420" />
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>
