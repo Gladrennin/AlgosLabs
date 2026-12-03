@@ -1,0 +1,16 @@
+{
+  "profiles": {
+    "Algorithms": {
+      "commandName": "Project",
+      "workingDirectory": "C:\\Users\\goodo\\source\\repos\\AlgosLabs"
+    },
+    "Профиль 1": {
+      "commandName": "Project",
+      "workingDirectory": "C:\\Users\\goodo\\source\\repos\\AlgosLabs"
+    },
+    "Профиль 2": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Users\\goodo\\OneDrive\\Документы\\GitHub\\AlgosLabs\\AlgosLabs\\Program.cs"
+    }
+  }
+}
