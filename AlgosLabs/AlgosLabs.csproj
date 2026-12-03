@@ -41,6 +41,9 @@
     </ItemGroup>
 
     <ItemGroup>
+      <Compile Update="Views\Sections\RecursionTreeView.axaml.cs">
+        <DependentUpon>RecursionTreeView.axaml</DependentUpon>
+      </Compile>
       <Compile Update="Views\Sections\FloodFillSectionView.axaml.cs">
         <DependentUpon>FloodFillSectionView.axaml</DependentUpon>
       </Compile>

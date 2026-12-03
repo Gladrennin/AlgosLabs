@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:AlgosLabs.ViewModels"
+             xmlns:controls="using:AlgosLabs.Views.Sections"
              x:DataType="vm:FloodFillViewModel"
              x:Class="AlgosLabs.Views.Sections.FloodFillSectionView">
 
@@ -17,41 +18,35 @@
 			<Border BorderBrush="#444" BorderThickness="1" CornerRadius="8" Padding="16">
 				<StackPanel Spacing="12">
 					<TextBlock Text="Вычисление для конкретного N" FontWeight="SemiBold"/>
-
 					<StackPanel Orientation="Horizontal" Spacing="12">
 						<TextBlock Text="N = " VerticalAlignment="Center"/>
 						<NumericUpDown Value="{Binding N}"
-									   Minimum="3"
-									   Maximum="{Binding MaxN}"
-									   Width="120"/>
+                                       Minimum="3"
+                                       Maximum="{Binding MaxN}"
+                                       Width="120"/>
 						<TextBlock Text="{Binding NRangeText}"
-								   VerticalAlignment="Center" Foreground="Gray"/>
+                                   VerticalAlignment="Center" Foreground="Gray"/>
 					</StackPanel>
-
 					<StackPanel Orientation="Horizontal" Spacing="12">
 						<Button Content="Вычислить"
-								Command="{Binding ComputeCommand}"
-								HorizontalAlignment="Left"
-								IsEnabled="{Binding !IsAnimating}"/>
-
+                                Command="{Binding ComputeCommand}"
+                                HorizontalAlignment="Left"
+                                IsEnabled="{Binding !IsAnimating}"/>
 						<Button Content="Стоп"
-								Command="{Binding StopAnimationCommand}"
-								HorizontalAlignment="Left"
-								IsEnabled="{Binding IsAnimating}"/>
+                                Command="{Binding StopAnimationCommand}"
+                                HorizontalAlignment="Left"
+                                IsEnabled="{Binding IsAnimating}"/>
 					</StackPanel>
 				</StackPanel>
 			</Border>
 
-			<!-- Визуализация сетки -->
 			<Border BorderBrush="#444" BorderThickness="1" CornerRadius="8" Padding="16">
 				<StackPanel Spacing="12">
 					<TextBlock Text="Визуализация" FontWeight="SemiBold"/>
 					<TextBlock Text="{Binding VisualizationInfo}" Foreground="Gray"/>
-
 					<Border x:Name="GridContainer"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"/>
-
 					<StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center">
 						<StackPanel Orientation="Horizontal" Spacing="4">
 							<Border Width="16" Height="16" Background="Gray" Margin="2"/>
@@ -71,8 +66,19 @@
 
 			<Border BorderBrush="#444" BorderThickness="1" CornerRadius="8" Padding="16">
 				<StackPanel Spacing="12">
-					<TextBlock Text="Замер времени и построение графика" FontWeight="SemiBold"/>
+					<TextBlock Text="Дерево рекурсий" FontWeight="SemiBold"/>
+					<TextBlock Text="{Binding TotalRecursiveCalls, StringFormat='Всего рекурсивных вызовов: {0}'}"
+                               FontWeight="Bold"
+                               Foreground="Green"/>
 
+					<controls:RecursionTreeView RootNode="{Binding RecursionTreeRoot}"
+                                                Height="400"/>
+				</StackPanel>
+			</Border>
+
+			<Border BorderBrush="#444" BorderThickness="1" CornerRadius="8" Padding="16">
+				<StackPanel Spacing="12">
+					<TextBlock Text="Замер времени и построение графика" FontWeight="SemiBold"/>
 					<StackPanel Orientation="Horizontal" Spacing="12">
 						<TextBlock Text="Макс. N = " VerticalAlignment="Center"/>
 						<NumericUpDown Value="{Binding MaxBenchmarkN}"
@@ -82,11 +88,9 @@
 						<TextBlock Text="{Binding MaxNRangeText}"
                                    VerticalAlignment="Center" Foreground="Gray"/>
 					</StackPanel>
-
 					<Button Content="Построить график"
                             Command="{Binding RunBenchmarkCommand}"
                             HorizontalAlignment="Left"/>
-
 					<TextBlock Text="{Binding BenchmarkStatus}" TextWrapping="Wrap"/>
 				</StackPanel>
 			</Border>
@@ -94,6 +98,8 @@
 			<ProgressBar IsIndeterminate="True"
                          IsVisible="{Binding IsBusy}"
                          Height="4"/>
+
 		</StackPanel>
 	</ScrollViewer>
+
 </UserControl>

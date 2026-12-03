@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Algorithms.Lab2.IndividualTasks;
+using Algorithms.Lab2.Infrastructure;
 using AlgosLabs.Services;
 using AlgosLabs.Views;
 using Avalonia.Threading;
@@ -25,6 +26,9 @@ public partial class FloodFillViewModel : ObservableObject
     [ObservableProperty] private bool _isAnimating;
     [ObservableProperty] private int[,] _gridData = null!;
     [ObservableProperty] private int _gridSize;
+
+    [ObservableProperty] private RecursionNode? _recursionTreeRoot;
+    [ObservableProperty] private int _totalRecursiveCalls;
 
     public event Action<int, int, int>? CellUpdated;
 
@@ -52,7 +56,6 @@ public partial class FloodFillViewModel : ObservableObject
     {
         if (IsBusy || IsAnimating) return;
         IsBusy = true;
-
         _animationTimer?.Stop();
         IsAnimating = false;
 
@@ -61,12 +64,23 @@ public partial class FloodFillViewModel : ObservableObject
             var n = N;
             var algo = new FloodFill();
 
-            var (initialGrid, steps) = await Task.Run(() => algo.GenerateData(n));
+            algo.Tracker.OnTreeUpdated += () =>
+            {
+                Dispatcher.UIThread.Post(() =>
+                {
+                    RecursionTreeRoot = algo.Tracker.Root;
+                    TotalRecursiveCalls = algo.Tracker.TotalCalls;
+                });
+            };
 
+            var (initialGrid, steps) = await Task.Run(() => algo.GenerateData(n));
             GridData = initialGrid;
             GridSize = n;
             _steps = steps;
             _currentStepIndex = 0;
+
+            RecursionTreeRoot = algo.Tracker.Root;
+            TotalRecursiveCalls = algo.Tracker.TotalCalls;
 
             VisualizationInfo = $"Сетка {n}×{n}. Всего шагов: {_steps.Count}. Запуск анимации...";
             ResultText = $"Заливка области размером {n}×{n} запущена.";
@@ -88,7 +102,6 @@ public partial class FloodFillViewModel : ObservableObject
     private void StopAnimation()
     {
         if (!IsAnimating) return;
-
         _animationTimer?.Stop();
         IsAnimating = false;
 
@@ -114,7 +127,6 @@ public partial class FloodFillViewModel : ObservableObject
         }
 
         int delayMs = 30;
-
         _animationTimer = new DispatcherTimer(TimeSpan.FromMilliseconds(delayMs), DispatcherPriority.Normal, (s, e) =>
         {
             if (_currentStepIndex < _steps.Count)
@@ -123,7 +135,6 @@ public partial class FloodFillViewModel : ObservableObject
                 GridData[x, y] = 9;
                 CellUpdated?.Invoke(x, y, 9);
                 _currentStepIndex++;
-
                 VisualizationInfo = $"Шаг {_currentStepIndex} из {_steps.Count}";
             }
             else
@@ -143,11 +154,11 @@ public partial class FloodFillViewModel : ObservableObject
     {
         if (IsBusy || IsAnimating) return;
         IsBusy = true;
+
         try
         {
             var maxN = MaxBenchmarkN;
             var points = await Task.Run(() => FloodFillBenchmarkService.Measure(maxN, 1));
-
             var chartData = new ChartDataModel();
             chartData.SeriesList.Add(new SeriesData("Заливка области (Flood Fill)", points));
 
